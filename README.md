@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# Customer Analytics Component POC
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains the Proof of Concept (POC) for the **Customer Analytics Component** (Task B1) of the Full-Stack Engineer Technical Assessment.
 
-Currently, two official plugins are available:
+It demonstrates a modern, responsive, and type-safe implementation of a teacher's dashboard using **React**, **TypeScript**, and **Tailwind CSS**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Responsive Design:** Optimized for both desktop and mobile devices.
+- **Data Visualization:** Clean, readable table displaying student performance.
+- **Interactive Filtering:** Filter students by subject (Math, Science, etc.).
+- **Real-time Aggregation:** Automatically calculates and updates the class average score based on the filtered view.
+- **Reusable Components:** Built with a generic `DataTable` component for scalability.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Framework:** React (Vite)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **State Management:** React Hooks (`useState`, `useMemo`)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Screenshots
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Desktop View
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+![Desktop Dashboard](docs/img/localhost_5173_.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Mobile View
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+![Mobile Dashboard](docs/img/localhost_5173_(Samsung%20Galaxy%20A51_71).png)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Mobile View (Scrolled)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+![Mobile Dashboard Scrolled](docs/img/localhost_5173_(Samsung%20Galaxy%20A51_71)%20(1).png)
+
+## Getting Started
+
+1. Install dependencies:
+
+    ```bash
+    npm install
+    ```
+
+2. Run the development server:
+
+    ```bash
+    npm run dev
+    ```
+
+3. Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## Project Structure
+
+- `src/components/dashboard.tsx`: Main container component.
+- `src/components/dashboard-header.tsx`: Header component with summary stats.
+- `src/components/dashboard-controls.tsx`: Filter controls component.
+- `src/components/data-table.tsx`: Generic, reusable table component.
+- `src/data/classData.ts`: Mock data source.
+- `src/types/student.ts`: TypeScript definitions.
+
+For the original Vite documentation, see [react-vite.md](docs/react-vite.md).
